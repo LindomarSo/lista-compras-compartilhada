@@ -85,6 +85,7 @@ export const translations: Readonly<Record<string, readonly [en: string, es: str
   "Moeda da lista: {currency}": ["List currency: {currency}","Moneda de la lista: {currency}"],
   "Carregando lista…": ["Loading list…","Cargando lista…"],
   "Salvando alterações…": ["Saving changes…","Guardando cambios…"],
+  "Salvando…": ["Saving…","Guardando…"],
   "Editar produto": ["Edit product","Editar producto"],
   "Novo produto": ["New product","Nuevo producto"],
   "Atualize os dados do produto.": ["Update the product details.","Actualiza los datos del producto."],

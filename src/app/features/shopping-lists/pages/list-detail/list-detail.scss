@@ -29,6 +29,24 @@
 .feedback { flex-wrap: wrap; }
 .delete-list:not(:disabled) { color: var(--lj-color-error); }
 .rename-content form { display: grid; gap: var(--lj-space-xs); padding-block-start: var(--lj-space-xs); }
+.save-button[aria-busy='true'] {
+  @include mat.button-overrides((filled-disabled-label-text-color: var(--lj-color-on-action-container)));
+}
+.save-spinner {
+  display: inline-block;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-inline-end: var(--lj-space-xxs);
+  vertical-align: -.15em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: save-spinner-turn .8s linear infinite;
+}
+@keyframes save-spinner-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .save-spinner { animation: none; }
+}
 .pending-content p { margin: 0; }
 .empty-card {
   @include mat.card-overrides((

@@ -8,17 +8,17 @@
         android:scaleX="0.64"
         android:scaleY="0.64"
         android:translateX="92.16"
-        android:translateY="118.4">
+        android:translateY="92.16">
         <path
             android:fillColor="#FFFFFF"
-            android:pathData="M142,126H370A36,36 0,0 1 406,162V376A36,36 0,0 1 370,412H142A36,36 0,0 1 106,376V162A36,36 0,0 1 142,126Z" />
+            android:pathData="M122,160H390A36,36 0,0 1 426,196V390A36,36 0,0 1 390,426H122A36,36 0,0 1 86,390V196A36,36 0,0 1 122,160Z" />
         <path
-            android:pathData="M184,104A72,72 0,0 1 328,104"
+            android:pathData="M189,141A67,41 0,0 1 323,141"
             android:strokeColor="#FFFFFF"
             android:strokeWidth="28"
             android:strokeLineCap="round" />
         <path
-            android:pathData="M174,277L229,332L340,212"
+            android:pathData="M181,296L233,348L331,238"
             android:strokeColor="@color/ic_launcher_background"
             android:strokeWidth="30"
             android:strokeLineCap="round"

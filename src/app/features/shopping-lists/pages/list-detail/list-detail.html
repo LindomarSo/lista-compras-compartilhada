@@ -91,7 +91,11 @@
   </mat-dialog-content>
   <mat-dialog-actions>
     <button mat-stroked-button mat-dialog-close type="button" [disabled]="session.busy()">{{ t('Cancelar') }}</button>
-    <button mat-flat-button type="submit" form="rename-list-form" [disabled]="!canSaveName()">{{ t('Salvar') }}</button>
+    <button mat-flat-button class="save-button" type="submit" form="rename-list-form"
+      [disabled]="!canSaveName()" [attr.aria-busy]="session.busy()">
+      @if (session.busy()) { <span class="save-spinner" aria-hidden="true"></span> }
+      {{ t(session.busy() ? 'Salvando…' : 'Salvar') }}
+    </button>
   </mat-dialog-actions>
 </ng-template>
 
@@ -113,9 +117,11 @@
   </mat-dialog-content>
   <mat-dialog-actions>
     <button mat-stroked-button mat-dialog-close type="button" [disabled]="session.busy()">{{ t('Cancelar') }}</button>
-    <button [id]="item ? 'save-edited-item' : 'save-item'" mat-flat-button type="submit"
-      [attr.form]="editor.idPrefix() + '-form'" [disabled]="!editor.canSubmit()">
-      <svg lucideCheck class="lj-icon" aria-hidden="true"></svg> {{ t('Salvar') }}
+    <button [id]="item ? 'save-edited-item' : 'save-item'" mat-flat-button class="save-button" type="submit"
+      [attr.form]="editor.idPrefix() + '-form'" [disabled]="!editor.canSubmit()" [attr.aria-busy]="session.busy()">
+      @if (session.busy()) { <span class="save-spinner" aria-hidden="true"></span> }
+      @else { <svg lucideCheck class="lj-icon" aria-hidden="true"></svg> }
+      {{ t(session.busy() ? 'Salvando…' : 'Salvar') }}
     </button>
   </mat-dialog-actions>
 </ng-template>
