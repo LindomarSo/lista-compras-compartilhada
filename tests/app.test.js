@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { validateItem, itemSubtotal, listTotal } from "../src/app/features/shopping-lists/models/list-rules.ts";
 import { legacyRoute, makeShareLink, readShareToken, readShareTokenFromUrl } from "../src/app/features/shopping-lists/models/links.ts";
 import { callApi, ApiError } from "../src/app/features/shopping-lists/services/list-api.ts";
@@ -47,6 +48,17 @@ test("accepts Android share links only for the configured HTTPS page", () => {
   assert.equal(readShareTokenFromUrl(`https://example.com/lista-compras-compartilhada/#token=${token}`, base), null);
   assert.equal(readShareTokenFromUrl(`${base}outro/#token=${token}`, base), null);
   assert.equal(readShareTokenFromUrl(`${base}#token=fraco`, base), null);
+});
+test("generates invites for the custom domain declared for Android App Links", () => {
+  const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const manifest = readFileSync(new URL("../android/app/src/main/AndroidManifest.xml", import.meta.url), "utf8");
+  const base = index.match(/name="share-base-url"\s+content="([^"]+)"/)?.[1];
+  const token = "f4d39a6c" + "a".repeat(56);
+  const link = makeShareLink(base, token);
+  assert.equal(link, `https://compras.ldssolucoes.com.br/#token=${token}`);
+  assert.match(manifest, /android:host="compras\.ldssolucoes\.com\.br"\s+android:path="\/"/);
+  assert.equal(readShareTokenFromUrl(link, base), token);
+  assert.equal(legacyRoute(new URL(link).hash), `/listas/compartilhada/${token}?convite=1`);
 });
 test("calls the actual API contract with POST JSON and optional public key headers", async () => {
   let call;

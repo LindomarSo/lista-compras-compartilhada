@@ -32,6 +32,16 @@
                     android:pathPrefix="/lista-compras-compartilhada/" />
             </intent-filter>
 
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="compras.ldssolucoes.com.br"
+                    android:path="/" />
+            </intent-filter>
+
         </activity>
 
         <provider

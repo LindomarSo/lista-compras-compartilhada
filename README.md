@@ -1,10 +1,12 @@
 # Lista Junto
 
-Frontend estático em Angular e Angular Material para GitHub Pages e Android com Capacitor. A aplicação web também funciona no caminho `/lista-compras-compartilhada/`.
+Frontend estático em Angular e Angular Material para Cloudflare Pages e Android com Capacitor. A aplicação web também funciona no caminho `/lista-compras-compartilhada/` usado pelo GitHub Pages.
 
 ## Rodar e validar
 
-Use Node.js 24.15 ou superior da série 24. Instale as dependências com `npm ci` e rode `npm start` para desenvolver ou `npm test` para verificar as regras de negócio. O comando `npm run build` gera `dist/`, que o GitHub Pages publica e o Capacitor usa. Sirva essa pasta por HTTP local para verificar o service worker e o uso offline.
+Use Node.js 24.15 ou superior da série 24. Instale as dependências com `npm ci` e rode `npm start` para desenvolver ou `npm test` para verificar as regras de negócio. O comando `npm run build` gera `dist/`, que a hospedagem web publica e o Capacitor usa. Sirva essa pasta por HTTP local para verificar o service worker e o uso offline.
+
+O projeto `lista-junto` no Cloudflare Pages publica a branch `main` com `npm test && npm run build`, usa a versão de Node.js de `.nvmrc` e serve `dist/` no domínio `compras.ldssolucoes.com.br`. Durante a migração, o workflow do GitHub Pages é manual para manter disponível a versão já publicada no endereço antigo.
 
 Consulte o [design system](docs/design-system.md) para ajustar os estilos compartilhados e as cores do PWA.
 
@@ -22,7 +24,7 @@ Valide primeiro em um projeto Supabase de teste com um convite antigo em BRL e u
 
 ```sh
 supabase db push
-supabase secrets set LISTA_JUNTO_ORIGINS=https://lindomarso.github.io,https://localhost
+supabase secrets set LISTA_JUNTO_ORIGINS=https://lindomarso.github.io,https://localhost,https://compras.ldssolucoes.com.br
 supabase functions deploy list-api-v2 --no-verify-jwt
 supabase functions deploy list-api-v3 --no-verify-jwt
 ```
@@ -76,12 +78,12 @@ No PowerShell, com o GitHub CLI autenticado e a partir do repositório, envie a 
 
 Para testar diretamente no Android, marque `test_only` ao iniciar o workflow. Baixe e instale o APK de teste. Esse build usa assinatura de debug e o pacote separado `com.lindomarso.listajunto.teste`, que pode coexistir com o app de produção. O AAB gerado nessa opção também usa o pacote e a assinatura de teste.
 
-O fluxo Android funciona em repositório privado com GitHub Actions habilitado e é independente do GitHub Pages, que hospeda a página de privacidade e a web dos convites.
+O fluxo Android funciona em repositório privado com GitHub Actions habilitado e é independente da hospedagem web, que serve a página de privacidade e os convites.
 
-Os convites continuam apontando para `https://lindomarso.github.io/lista-compras-compartilhada/` e carregam o token no fragmento da URL. O app Android declara um App Link HTTPS para essa página. Para o Android verificar e abrir convites diretamente no app, publique também na raiz do domínio `https://lindomarso.github.io/.well-known/assetlinks.json` com o pacote `com.lindomarso.listajunto` e a impressão SHA-256 do certificado de assinatura usado pela Play Console. O exemplo está em `docs/assetlinks.json.example`. Como este repositório publica em um caminho de projeto, a associação na raiz do domínio precisa ser hospedada no site raiz de `lindomarso.github.io` ou o app deve passar a usar um domínio próprio. Sem esse arquivo no host, os convites ainda abrem no site, mas o Android não consegue confirmar automaticamente o App Link.
+Os novos convites apontam para `https://compras.ldssolucoes.com.br/` e carregam o token no fragmento da URL. Para o Android verificar e abrir convites diretamente no app, publique `https://compras.ldssolucoes.com.br/.well-known/assetlinks.json` com o pacote `com.lindomarso.listajunto` e a impressão SHA-256 do certificado de assinatura usado pela Play Console. O exemplo está em `docs/assetlinks.json.example`. A abertura direta exige uma versão Android que declare o novo domínio. Os links já emitidos para `lindomarso.github.io` dependem da publicação antiga ou de um redirecionamento nesse endereço.
 
 A ficha, o roteiro de capturas Android, os testes em dois celulares e o piloto estão em [docs/google-play-release.md](docs/google-play-release.md).
 
 ## Instalar no celular
 
-O site inclui manifesto, ícone e service worker para instalação como aplicativo. Publique em HTTPS (GitHub Pages já oferece HTTPS). No Android, abra o site no Chrome e use **Instalar app** ou **Adicionar à tela inicial**. No iPhone, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+O site inclui manifesto, ícone e service worker para instalação como aplicativo. Publique em HTTPS. No Android, abra o site no Chrome e use **Instalar app** ou **Adicionar à tela inicial**. No iPhone, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
