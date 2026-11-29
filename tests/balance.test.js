@@ -13,6 +13,12 @@ test("recognizes decimal prices and leaves competing prices for user review", ()
   assert.deepEqual(priceCandidates("7891000000123\n500 g\n-2,99"), []);
 });
 
+test("prefers an explicit unit price over the package total", () => {
+  assert.deepEqual(priceCandidates("TOTAL R$\nPeso: 0,858kg\nR$/kg: 54,99 47,18"), [54.99]);
+  assert.deepEqual(priceCandidates("R$ / KG: 54,99\nR$/kg: 51,99\nTOTAL R$ 47,18"), [54.99, 51.99]);
+  assert.deepEqual(priceCandidates("R$/kg: ilegível\nTOTAL R$ 47,18\n54,99"), [47.18, 54.99]);
+});
+
 test("suggests categories from accented product names and handles overlapping terms", () => {
   assert.equal(suggestCategory("Maçã Gala"), "produce");
   assert.equal(suggestCategory("Água sanitária"), "cleaning");
