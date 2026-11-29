@@ -6,6 +6,10 @@
       <input [id]="idPrefix() + '-name'" matInput formControlName="name" [placeholder]="t('Ex.: Arroz, Leite, Café…')" maxlength="120" autocomplete="off" required>
     </mat-form-field>
   </div>
+  <button mat-stroked-button #readPriceButton [id]="editing() ? 'read-edited-item-price' : 'read-price'" class="price-reader" type="button" [disabled]="disabled() || openingReader()" (click)="readPrice()">
+    <svg lucideScanBarcode class="lj-icon" aria-hidden="true"></svg>
+    {{ t('Ler preço da etiqueta') }}
+  </button>
   <button mat-button class="details-toggle" [id]="idPrefix() + '-details'" type="button" [attr.aria-expanded]="details()" [attr.aria-controls]="idPrefix() + '-fields'" (click)="details.set(!details())">
     <span class="details-label">
       <svg lucideSlidersHorizontal class="lj-icon" aria-hidden="true"></svg>
@@ -61,10 +65,6 @@
         <input matInput [id]="idPrefix() + '-notes'" formControlName="notes" maxlength="500" [placeholder]="t('Ex.: Marca, tamanho, promoção…')">
       </mat-form-field>
     </div>
-    <button mat-stroked-button #readPriceButton [id]="editing() ? 'read-edited-item-price' : 'read-price'" class="price-reader wide" type="button" [disabled]="disabled() || openingReader()" (click)="readPrice()">
-      <svg lucideScanBarcode class="lj-icon" aria-hidden="true"></svg>
-      {{ t('Ler preço da etiqueta') }}
-    </button>
   </div>
   @if (feedback()) { <p class="notice" role="status">{{ t(feedback(), { max: numberLabel(1000000) }) }}</p> }
 </form>

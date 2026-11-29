@@ -116,6 +116,7 @@ export class ItemEditor {
       const result = await this.reader.open(this.destroy, this.currency());
       if (!this.destroy.destroyed && result !== undefined) {
         this.form.controls.estimated_price.setValue(result);
+        this.details.set(true);
         confirmed = true;
       }
     } catch {
