@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lindomarso.listajunto",
+      "sha256_cert_fingerprints": [
+        "7B:B3:B7:EF:8E:7D:65:09:69:DC:15:14:39:05:58:62:FD:49:D6:36:FB:08:2E:B1:94:CC:0C:67:4F:4E:14:21",
+        "43:95:7A:15:7C:B4:B0:A6:37:65:09:30:06:71:74:03:96:01:78:09:10:EF:25:58:0D:9D:A3:A3:98:69:A9:26",
+        "AF:3B:6E:E6:6D:39:B8:0A:FF:A4:D4:A2:F3:BA:8D:06:8D:EA:B9:35:3D:B3:3E:FC:7B:9F:E0:AD:0D:32:00:D6"
+      ]
+    }
+  }
+]

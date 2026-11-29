@@ -18,6 +18,7 @@
             "styles": ["src/styles.scss"],
             "allowedCommonJsDependencies": ["tesseract.js", "regenerator-runtime/runtime"],
             "assets": [
+              { "glob": "assetlinks.json", "input": ".well-known", "output": ".well-known" },
               { "glob": "**/*", "input": "icons", "output": "icons" },
               { "glob": "manifest.webmanifest", "input": ".", "output": "." },
               { "glob": "privacidade.html", "input": ".", "output": "." },

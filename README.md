@@ -80,7 +80,7 @@ Para testar diretamente no Android, marque `test_only` ao iniciar o workflow. Ba
 
 O fluxo Android funciona em repositório privado com GitHub Actions habilitado e é independente da hospedagem web, que serve a página de privacidade e os convites.
 
-Os novos convites apontam para `https://compras.ldssolucoes.com.br/` e carregam o token no fragmento da URL. Para o Android verificar e abrir convites diretamente no app, publique `https://compras.ldssolucoes.com.br/.well-known/assetlinks.json` com o pacote `com.lindomarso.listajunto` e a impressão SHA-256 do certificado de assinatura usado pela Play Console. O exemplo está em `docs/assetlinks.json.example`. A abertura direta exige uma versão Android que declare o novo domínio. Os links já emitidos para `lindomarso.github.io` dependem da publicação antiga ou de um redirecionamento nesse endereço.
+Os novos convites apontam para `https://compras.ldssolucoes.com.br/` e carregam o token no fragmento da URL. O build publica [`.well-known/assetlinks.json`](.well-known/assetlinks.json) com o pacote `com.lindomarso.listajunto` e as impressões SHA-256 dos certificados de assinatura do Google Play. Atualize o arquivo quando as chaves de assinatura mudarem. A abertura direta exige uma versão Android que declare o novo domínio. Os links já emitidos para `lindomarso.github.io` dependem da publicação antiga ou de um redirecionamento nesse endereço.
 
 A ficha, o roteiro de capturas Android, os testes em dois celulares e o piloto estão em [docs/google-play-release.md](docs/google-play-release.md).
 
