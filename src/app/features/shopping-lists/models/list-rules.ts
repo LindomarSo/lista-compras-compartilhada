@@ -76,6 +76,16 @@ export function localResult(snapshot: ListSnapshot, change: ItemChange): Shoppin
   if (!item) throw new Error('Produto não encontrado.');
   if (change.action === 'delete_item') return null;
   const fields = change.fields;
-  const purchase = 'purchased' in fields && fields.purchased !== item.purchased ? purchaseSnapshot(item, fields.purchased) : {};
-  return { ...item, ...fields, ...purchase };
+  if ('purchased' in fields) {
+    const purchase = fields.purchased !== item.purchased ? purchaseSnapshot(item, fields.purchased) : {};
+    return { ...item, ...fields, ...purchase };
+  }
+
+  const edited = { ...item, ...fields };
+  if (item.purchased && item.purchased_at) {
+    if ('quantity' in fields) edited.purchased_quantity = fields.quantity;
+    if ('estimated_price' in fields) edited.purchased_price = fields.estimated_price;
+    if ('unit' in fields) edited.purchased_unit = fields.unit;
+  }
+  return edited;
 }

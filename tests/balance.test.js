@@ -31,20 +31,26 @@ test("uses the São Paulo month across the UTC month boundary", () => {
   assert.equal(purchaseMonth("2026-12-01T03:00:00Z"), "2026-12");
 });
 
-test("keeps price and quantity at purchase, excludes undated legacy items and counts missing prices", () => {
+test("updates corrected purchase amounts without changing the date and excludes undated legacy items", () => {
   const fields = { name: "Maçã", quantity: 2, unit: "kg", estimated_price: 6.25, category: "dairy", notes: "" };
   const item = localResult({ items: [] }, { action: "add_item", fields });
   const change = (item, fields) => localResult({ items: [item] }, { action: "update_item", id: item.id, fields });
   const bought = change(item, { purchased: true });
-  const edited = change(bought, { quantity: 5, unit: "un", estimated_price: 9.99, category: "produce" });
-  const unpriced = change({ ...item, estimated_price: null }, { purchased: true });
-  const legacy = { ...item, purchased: true };
+  const quantityEdited = change(bought, { ...fields, quantity: 5, unit: "un" });
+  const edited = change(quantityEdited, { ...fields, quantity: 5, unit: "un", estimated_price: 9.99, category: "produce" });
+  const unpriced = change(edited, { ...fields, quantity: 5, unit: "un", estimated_price: null });
+  const legacy = change({ ...item, purchased: true }, { ...fields, quantity: 3 });
   const month = purchaseMonth(bought.purchased_at);
   const summary = items => monthlyBalance([{ list: { name: "Feira" }, items }], month);
-  assert.equal(summary([edited, legacy, unpriced]).totals[0].cents, 1250);
+  assert.equal(summary([bought]).totals[0].cents, 1250);
+  assert.equal(summary([quantityEdited]).totals[0].cents, 3125);
+  assert.equal(summary([edited, legacy, unpriced]).totals[0].cents, 4995);
   assert.equal(summary([edited, legacy, unpriced]).totals[0].missing, 1);
-  assert.deepEqual(summary([edited]).totals[0].groups, [{ category: "produce", count: 1, cents: 1250 }]);
-  assert.equal(summary([edited]).items[0].purchased_unit, "kg");
+  assert.deepEqual(summary([edited]).totals[0].groups, [{ category: "produce", count: 1, cents: 4995 }]);
+  assert.equal(summary([edited]).items[0].purchased_unit, "un");
+  assert.equal(edited.purchased_at, bought.purchased_at);
+  assert.equal(unpriced.purchased_at, bought.purchased_at);
+  assert.equal(summary([legacy]).items.length, 0);
   assert.equal(summary([change(edited, { purchased: false })]).items.length, 0);
   assert.equal(summary([]).items.length, 0);
 });
