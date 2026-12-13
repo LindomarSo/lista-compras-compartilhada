@@ -22,6 +22,8 @@
               { "glob": "**/*", "input": "icons", "output": "icons" },
               { "glob": "manifest.webmanifest", "input": ".", "output": "." },
               { "glob": "privacidade.html", "input": ".", "output": "." },
+              { "glob": "googled39be6ed58464af4.html", "input": ".", "output": "." },
+              { "glob": "_redirects", "input": ".", "output": "." },
               { "glob": "privacy.css", "input": "src", "output": "." },
               { "glob": "tokens.css", "input": "src/design-system", "output": "design-system" },
               { "glob": "*", "input": "src/design-system/fonts", "output": "design-system/fonts" },
