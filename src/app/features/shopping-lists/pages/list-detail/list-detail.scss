@@ -5,7 +5,7 @@
 .actions, .feedback, .section-heading, .estimate, .estimate span { display: flex; align-items: center; }
 .heading-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--lj-space-xs); }
 .list-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--lj-space-sm); }
-.list-heading h1 { font-size: var(--lj-text-estimate); font-weight: var(--lj-weight-emphasis); }
+.list-heading h1 { font-size: var(--lj-text-estimate); font-weight: var(--lj-weight-emphasis); overflow-wrap: anywhere; }
 .list-meta { margin: var(--lj-space-xxs) 0 0; font-size: var(--lj-text-item-detail); }
 .list-badge {
   display: grid;
@@ -17,13 +17,24 @@
   color: var(--lj-color-action);
 }
 .list-badge .lj-icon { inline-size: var(--lj-space-lg); block-size: var(--lj-space-lg); }
-.actions > button { display: grid; place-items: center; padding: 0; }
-.actions .lj-icon {
-  inline-size: var(--lj-space-xl);
-  block-size: var(--lj-space-xl);
-  padding: var(--lj-space-inline);
+.actions { gap: var(--lj-space-xs); }
+.actions > button[mat-stroked-button] {
+  column-gap: var(--lj-space-xs);
+  padding-inline: var(--lj-space-sm);
+}
+.actions > button[mat-icon-button] {
+  display: grid;
+  place-items: center;
+  inline-size: var(--lj-control-height);
+  block-size: var(--lj-control-height);
+  padding: 0;
   border: var(--lj-border-width) solid var(--lj-color-border);
-  border-radius: var(--lj-radius-default);
+}
+.actions > button[mat-icon-button]:disabled {
+  border-color: var(--lj-color-disabled-surface);
+}
+@media (max-width: 32rem) {
+  .heading-row { grid-template-columns: minmax(0, 1fr); }
 }
 .pending { display: grid; gap: var(--lj-space-sm); }
 .feedback { flex-wrap: wrap; }

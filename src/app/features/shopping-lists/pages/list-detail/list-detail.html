@@ -13,16 +13,17 @@
     </div>
     @if (snapshot) {
       <div class="actions">
+        <button id="share-button" mat-stroked-button type="button" aria-haspopup="dialog"
+          (click)="invite()" [disabled]="!session.canEdit()">
+          <svg lucideShare2 matButtonIcon class="lj-icon" aria-hidden="true"></svg>
+          {{ t('Convidar') }}
+        </button>
         @if (usesCurrentFormat()) {
           <button id="rename-list-button" mat-icon-button type="button" [attr.aria-label]="t('Editar nome da lista')" aria-haspopup="dialog"
             (click)="rename($event)" [disabled]="!session.canEdit()">
             <svg lucidePencil class="lj-icon" aria-hidden="true"></svg>
           </button>
         }
-        <button id="share-button" mat-icon-button type="button" [attr.aria-label]="t('Compartilhar lista')" aria-haspopup="dialog"
-          (click)="invite()" [disabled]="!session.canEdit()">
-          <svg lucideShare2 class="lj-icon" aria-hidden="true"></svg>
-        </button>
         <button mat-icon-button class="delete-list" type="button" [attr.aria-label]="t('Excluir lista')"
           (click)="deleteList()" [disabled]="!session.canEdit()">
           <svg lucideTrash class="lj-icon" aria-hidden="true"></svg>

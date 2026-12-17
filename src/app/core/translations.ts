@@ -53,7 +53,7 @@ export const translations: Readonly<Record<string, readonly [en: string, es: str
   "Listas novas e convites abertos aparecem aqui.": ["New lists and invitations you open appear here.","Aquí aparecen tus listas nuevas y las invitaciones que abras."],
   "Voltar para listas": ["Back to lists","Volver a las listas"],
   "Editar nome da lista": ["Edit list name","Editar nombre de la lista"],
-  "Compartilhar lista": ["Share list","Compartir lista"],
+  "Convidar": ["Invite","Invitar"],
   "Excluir lista": ["Delete list","Eliminar lista"],
   "Tentar novamente": ["Try again","Intentar de nuevo"],
   "Adicionar item": ["Add item","Agregar artículo"],

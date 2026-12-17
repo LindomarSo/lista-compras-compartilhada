@@ -43,7 +43,7 @@
       <label [for]="idPrefix() + '-price'">{{ t('Preço por unidade') }}</label>
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <span matIconPrefix class="currency-prefix" aria-hidden="true">{{ currency() }}</span>
-        <input matInput #priceInput [id]="idPrefix() + '-price'" [ljDecimal]="2" type="text" inputmode="decimal" formControlName="estimated_price" [attr.aria-label]="t('Preço por unidade') + ' (' + currency() + ')'" [placeholder]="t('Ex.: {price}', { price: examplePrice() })">
+        <input matInput #priceInput [id]="idPrefix() + '-price'" ljPrice type="text" inputmode="numeric" formControlName="estimated_price" [attr.aria-label]="t('Preço por unidade') + ' (' + currency() + ')'" [placeholder]="t('Ex.: {price}', { price: examplePrice() })">
       </mat-form-field>
     </div>
     @if (supportsCategory()) {

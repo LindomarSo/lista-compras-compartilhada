@@ -109,6 +109,7 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
 h1 { font-size: var(--lj-text-page-title); letter-spacing: var(--lj-tracking-heading); line-height: var(--lj-leading-heading); }
 h2 { font-size: var(--lj-text-section-title); letter-spacing: var(--lj-tracking-section); }
 p { line-height: var(--lj-leading-body); }
+input[ljPrice] { text-align: end; font-variant-numeric: tabular-nums; }
 a { color: var(--lj-color-action); }
 :focus-visible { outline: var(--lj-focus-width) solid var(--lj-color-focus); outline-offset: var(--lj-focus-offset); }
 h1[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: 0; }
