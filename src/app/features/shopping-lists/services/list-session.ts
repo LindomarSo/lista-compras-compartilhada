@@ -22,7 +22,7 @@ export class ListSession {
 
   constructor() {
     const refresh = () => {
-      if (this.nativeActive && navigator.onLine && !document.hidden && this.reference()?.kind === 'shared') void this.refresh();
+      if (this.nativeActive && navigator.onLine && !document.hidden && this.reference()?.kind === 'shared') void this.refresh(true);
     };
     const offline = () => {
       if (this.reference()?.kind === 'shared') {
@@ -68,12 +68,12 @@ export class ListSession {
     void this.refresh();
   }
 
-  async refresh(): Promise<void> {
+  async refresh(background = false): Promise<void> {
     const ref = this.reference();
     if (!ref || this.request || this.busy()) return;
     const controller = new AbortController();
     this.request = controller;
-    if (ref.kind === 'shared' && navigator.onLine) this.remoteLoading.set(true);
+    if (!background && ref.kind === 'shared' && navigator.onLine) this.remoteLoading.set(true);
     try {
       const snapshot = await this.repository.open(ref, controller.signal);
       if (controller.signal.aborted) return;
