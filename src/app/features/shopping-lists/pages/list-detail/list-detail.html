@@ -1,6 +1,25 @@
 <section class="page-stack" aria-labelledby="page-title">
   @let snapshot = session.snapshot();
   <a mat-button routerLink="/listas" class="back"><svg lucideChevronLeft class="lj-icon" aria-hidden="true"></svg> {{ t('Voltar para listas') }}</a>
+  @if (session.remoteLoading()) {
+    <h1 id="page-title" class="visually-hidden" tabindex="-1">{{ t('Lista de compras') }}</h1>
+    <p class="visually-hidden" role="status">{{ t('Carregando lista…') }}</p>
+    <div class="skeleton" aria-hidden="true">
+      <div class="skeleton-heading">
+        <span class="skeleton-block skeleton-badge"></span>
+        <div class="skeleton-heading-text"><span class="skeleton-block skeleton-title"></span><span class="skeleton-block skeleton-meta"></span></div>
+        <span class="skeleton-block skeleton-actions"></span>
+      </div>
+      <span class="skeleton-block skeleton-button"></span>
+      <span class="skeleton-block skeleton-section-title"></span>
+      <div class="skeleton-card">
+        @for (row of [1, 2, 3, 4]; track row) {
+          <div class="skeleton-row"><span class="skeleton-block skeleton-check"></span><div class="skeleton-row-text"><span class="skeleton-block skeleton-line"></span><span class="skeleton-block skeleton-detail"></span></div><span class="skeleton-block skeleton-row-action"></span></div>
+        }
+      </div>
+      <span class="skeleton-block skeleton-total"></span>
+    </div>
+  } @else {
   <header class="heading-row">
     <div class="list-heading">
       <span class="list-badge" aria-hidden="true"><svg lucideShoppingBasket class="lj-icon"></svg></span>
@@ -75,6 +94,7 @@
       <strong>{{ estimate === null ? '—' : formatCurrency(estimate, currency()) }}</strong>
     </div>
     @if (fromInvite() && storeLink) { <a mat-button [href]="storeLink" target="_blank" rel="noopener noreferrer">{{ t('Instalar pelo Google Play') }}</a> }
+  }
   }
 </section>
 

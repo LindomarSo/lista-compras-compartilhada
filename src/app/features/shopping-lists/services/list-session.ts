@@ -14,6 +14,7 @@ export class ListSession {
   readonly snapshot = signal<ListSnapshot | null>(null);
   readonly status = signal<'loading' | 'ready' | 'offline' | 'error'>('loading');
   readonly busy = signal(false);
+  readonly remoteLoading = signal(false);
   readonly notice = signal('');
   readonly error = signal('');
   readonly canEdit = computed(() => this.status() === 'ready' && !this.busy());
@@ -57,6 +58,7 @@ export class ListSession {
   open(ref: ListReference): void {
     ++this.revision;
     this.cancelRequest();
+    this.remoteLoading.set(false);
     this.reference.set(ref);
     this.snapshot.set(this.repository.cached(ref) ?? null);
     this.status.set('loading');
@@ -71,6 +73,7 @@ export class ListSession {
     if (!ref || this.request || this.busy()) return;
     const controller = new AbortController();
     this.request = controller;
+    if (ref.kind === 'shared' && navigator.onLine) this.remoteLoading.set(true);
     try {
       const snapshot = await this.repository.open(ref, controller.signal);
       if (controller.signal.aborted) return;
@@ -89,7 +92,10 @@ export class ListSession {
       this.status.set(offline ? 'offline' : 'error');
       this.error.set(messageOf(error));
     } finally {
-      if (this.request === controller) this.request = undefined;
+      if (this.request === controller) {
+        this.request = undefined;
+        this.remoteLoading.set(false);
+      }
     }
   }
 
@@ -115,7 +121,7 @@ export class ListSession {
   }
 
   publish(): Promise<SavedList | null> {
-    return this.run(async ref => this.repository.publish(ref));
+    return this.run(async ref => this.repository.publish(ref), true);
   }
 
   delete(): Promise<boolean | null> {
@@ -125,13 +131,14 @@ export class ListSession {
     });
   }
 
-  private async run<T>(operation: (ref: ListReference, current: () => boolean) => Promise<T>): Promise<T | null> {
+  private async run<T>(operation: (ref: ListReference, current: () => boolean) => Promise<T>, remote = false): Promise<T | null> {
     const ref = this.reference();
     if (!ref || !this.canEdit()) return null;
     const revision = this.revision;
     const current = () => revision === this.revision;
     this.cancelRequest();
     this.busy.set(true);
+    this.remoteLoading.set(remote || ref.kind === 'shared');
     this.error.set('');
     this.notice.set('');
     try {
@@ -144,12 +151,17 @@ export class ListSession {
       }
       return null;
     } finally {
-      if (current()) this.busy.set(false);
+      if (current()) {
+        this.busy.set(false);
+        this.remoteLoading.set(false);
+      }
     }
   }
 
   private cancelRequest(): void {
-    this.request?.abort();
+    if (!this.request) return;
+    this.request.abort();
     this.request = undefined;
+    this.remoteLoading.set(false);
   }
 }
