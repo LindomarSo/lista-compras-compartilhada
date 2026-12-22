@@ -11,6 +11,15 @@
     (monthChanged)="setMonth($event)" (listChanged)="store.select($event.token, $event.checked)"
     (refresh)="refresh()" />
   @if (notice()) { <p class="notice" role="status">{{ t(notice()) }}</p> }
+  @if (refreshing()) {
+    <div class="balance-skeleton" aria-hidden="true">
+      <div class="summary">
+        <div class="skeleton-card"><span class="skeleton-block skeleton-label"></span><span class="skeleton-block skeleton-value"></span><span class="skeleton-block skeleton-detail"></span></div>
+        <div class="skeleton-card"><span class="skeleton-block skeleton-label"></span>@for (row of [1, 2, 3]; track row) { <span class="skeleton-block skeleton-row"></span> }</div>
+      </div>
+      <div class="skeleton-card"><span class="skeleton-block skeleton-label"></span>@for (row of [1, 2, 3]; track row) { <span class="skeleton-block skeleton-row"></span> }</div>
+    </div>
+  } @else {
   @let summary = store.summary();
   @for (total of summary.totals; track total.currency) {
     @let showCode = summary.totals.length > 1 || total.currency !== 'BRL';
@@ -26,5 +35,6 @@
   }
   @if (summary.items.length) {
     <lj-purchase-history [items]="summary.items" [showCodes]="summary.totals.length > 1" />
+  }
   }
 </section>

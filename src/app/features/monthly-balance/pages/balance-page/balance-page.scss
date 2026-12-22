@@ -15,4 +15,13 @@
 h1 { font-size: var(--lj-text-estimate); font-weight: var(--lj-weight-emphasis); }
 p { margin: var(--lj-space-xxs) 0 0; color: var(--lj-color-text-muted); font-size: var(--lj-text-control-label); }
 .summary { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: var(--lj-space-md); }
+.balance-skeleton { display: grid; gap: var(--lj-space-md); }
+.skeleton-card { display: grid; align-content: start; gap: var(--lj-space-md); padding: var(--lj-space-md); border: var(--lj-border-width) solid var(--lj-color-border); border-radius: var(--lj-radius-default); }
+.skeleton-block { display: block; background: var(--lj-color-disabled-surface); border-radius: var(--lj-radius-default); animation: skeleton-pulse 1.5s ease-in-out infinite; }
+.skeleton-label { inline-size: min(9rem, 70%); block-size: 1rem; }
+.skeleton-value { inline-size: min(12rem, 80%); block-size: 2rem; }
+.skeleton-detail { inline-size: min(7rem, 60%); block-size: .75rem; }
+.skeleton-row { inline-size: 100%; block-size: 1.5rem; }
+@keyframes skeleton-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-block { animation: none; } }
 @media (max-width: bp.$stacked-balance) { .summary { grid-template-columns: 1fr; } }
